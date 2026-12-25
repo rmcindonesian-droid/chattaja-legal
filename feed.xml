@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="id">
+  <title>Kenzozara</title>
+  <subtitle>Aplikasi ringan buatan Indonesia</subtitle>
+  <link rel="self" href="https://rmcindonesian.biz.id/feed.xml"/>
+  <link rel="alternate" href="https://rmcindonesian.biz.id/"/>
+  <id>https://rmcindonesian.biz.id/</id>
+  <updated>2026-12-25T00:00:00+07:00</updated>
+  <entry>
+    <title>Beranda — Kenzozara</title>
+    <link rel="alternate" href="https://rmcindonesian.biz.id/"/>
+    <id>https://rmcindonesian.biz.id/</id>
+    <updated>2026-12-25T00:00:00+07:00</updated>
+    <summary>Beranda dari Kenzozara.</summary>
+  </entry>
+  <entry>
+    <title>Chattaja — Kenzozara</title>
+    <link rel="alternate" href="https://rmcindonesian.biz.id/chattaja.html"/>
+    <id>https://rmcindonesian.biz.id/chattaja.html</id>
+    <updated>2026-12-25T00:00:00+07:00</updated>
+    <summary>Chattaja dari Kenzozara.</summary>
+  </entry>
+  <entry>
+    <title>Chatvara — Kenzozara</title>
+    <link rel="alternate" href="https://rmcindonesian.biz.id/chatvara.html"/>
+    <id>https://rmcindonesian.biz.id/chatvara.html</id>
+    <updated>2026-12-25T00:00:00+07:00</updated>
+    <summary>Chatvara dari Kenzozara.</summary>
+  </entry>
+  <entry>
+    <title>Hapus Akun — Kenzozara</title>
+    <link rel="alternate" href="https://rmcindonesian.biz.id/hapus-akun.html"/>
+    <id>https://rmcindonesian.biz.id/hapus-akun.html</id>
+    <updated>2026-12-25T00:00:00+07:00</updated>
+    <summary>Cara menghapus akun Chattaja dan Chatvara.</summary>
+  </entry>
+  <entry>
+    <title>Kontak — Kenzozara</title>
+    <link rel="alternate" href="https://rmcindonesian.biz.id/kontak.html"/>
+    <id>https://rmcindonesian.biz.id/kontak.html</id>
+    <updated>2026-12-25T00:00:00+07:00</updated>
+    <summary>Kontak dari Kenzozara.</summary>
+  </entry>
+  <entry>
+    <title>Aturan Komunitas &amp; Moderasi Chattaja</title>
+    <link rel="alternate" href="https://rmcindonesian.biz.id/moderation.html"/>
+    <id>https://rmcindonesian.biz.id/moderation.html</id>
+    <updated>2026-12-25T00:00:00+07:00</updated>
+    <summary>Aturan komunitas, cara melaporkan dan memblokir, penindakan, serta banding di Chattaja.</summary>
+  </entry>
+  <entry>
+    <title>Privasi — Kenzozara</title>
+    <link rel="alternate" href="https://rmcindonesian.biz.id/privasi.html"/>
+    <id>https://rmcindonesian.biz.id/privasi.html</id>
+    <updated>2026-12-25T00:00:00+07:00</updated>
+    <summary>Kebijakan privasi Chattaja, Chatvara, dan Aplikasi Universal dari Kenzozara.</summary>
+  </entry>
+  <entry>
+    <title>Syarat — Kenzozara</title>
+    <link rel="alternate" href="https://rmcindonesian.biz.id/syarat.html"/>
+    <id>https://rmcindonesian.biz.id/syarat.html</id>
+    <updated>2026-12-25T00:00:00+07:00</updated>
+    <summary>Syarat layanan Chattaja, Chatvara, dan Aplikasi Universal dari Kenzozara.</summary>
+  </entry>
+  <entry>
+    <title>Aplikasi Universal — Kenzozara</title>
+    <link rel="alternate" href="https://rmcindonesian.biz.id/universal.html"/>
+    <id>https://rmcindonesian.biz.id/universal.html</id>
+    <updated>2026-12-25T00:00:00+07:00</updated>
+    <summary>Aplikasi Universal dari Kenzozara.</summary>
+  </entry>
+</feed>
