@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1120" width="1800" height="1120">
+  <!-- Kenzozara universal: lingkaran terbuka + monogram KZ + titik terbit + lengkung penopang -->
+  <path d="M 1144.3 204.5 A 302 302 0 1 1 1068.9 131.6" fill="none" stroke="#143A7B" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="1105.7" cy="136.9" r="34" fill="#F57C00"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="300" text-anchor="middle">
+    <text x="788" y="462" fill="#143A7B" transform="rotate(-3 788 358)">K</text>
+    <text x="1018" y="438" fill="#F57C00" transform="rotate(4 1018 334)">Z</text>
+  </g>
+  <path d="M 737.4 546.6 A 178 90 0 0 0 1062.6 546.6" fill="none" stroke="#F57C00" stroke-width="24" stroke-linecap="round"/>
+  <text x="900" y="944" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="154" letter-spacing="18" text-anchor="middle"><tspan fill="#143A7B">KENZO</tspan><tspan fill="#F57C00">ZARA</tspan></text>
+  <circle cx="828" cy="1031" r="13" fill="#143A7B"/><circle cx="900" cy="1031" r="13" fill="#F57C00"/><circle cx="972" cy="1031" r="13" fill="#143A7B"/>
+</svg>
