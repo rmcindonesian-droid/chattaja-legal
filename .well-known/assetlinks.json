@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.kenzo.chatvara",
+    "sha256_cert_fingerprints": [
+      "9E:EC:8A:D1:43:07:22:64:90:CB:04:EE:37:AF:EC:C9:12:B9:7E:B4:DC:C4:EB:E2:0C:D0:03:69:EA:00:E4:98"
+    ]
+  }
+}]
