@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pantau Chatvara — Kenzozara</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0b1e3a;color:#eaf2ff}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:24px;margin:8px 0 2px}.sub{color:#9db8dd;font-size:13px;margin-bottom:18px}
+.card{background:#12294d;border:1px solid #1e3a66;border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.num{font-size:32px;font-weight:800}.lbl{color:#9db8dd;font-size:13px}
+input{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #2a4a7a;background:#0b1e3a;color:#fff;font-size:16px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#f97316;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.err{color:#fca5a5;font-size:14px;min-height:20px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:10px}
+.bar{flex:1;background:linear-gradient(#38bdf8,#2563eb);border-radius:3px 3px 0 0;min-height:2px}
+.days{display:flex;gap:3px}.days span{flex:1;text-align:center;font-size:9px;color:#9db8dd;overflow:hidden}
+.note{color:#9db8dd;font-size:12px;line-height:1.5}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<h1>Pantau Chatvara</h1>
+<div class="sub">Khusus Kenzo. Angka agregat saja, tanpa isi chat dan tanpa data pribadi pengguna.</div>
+
+<div id="login" class="card">
+  <div class="lbl">Masuk pakai akun yang sama dengan Pengelola Chattaja</div>
+  <input id="email" type="email" placeholder="Email" autocomplete="username">
+  <input id="pass" type="password" placeholder="Kata sandi" autocomplete="current-password">
+  <div class="err" id="err"></div>
+  <button onclick="masuk()">Masuk</button>
+</div>
+
+<div id="dash" class="hide">
+  <div class="grid">
+    <div class="card"><div class="num" id="nUsers">…</div><div class="lbl">Pengguna terdaftar</div></div>
+    <div class="card"><div class="num" id="nAktif">…</div><div class="lbl">Aktif hari ini</div></div>
+    <div class="card"><div class="num" id="nBaru">…</div><div class="lbl">Baru terlihat 31 hari</div></div>
+    <div class="card"><div class="num" id="nToko">…</div><div class="lbl">Toko</div></div>
+    <div class="card"><div class="num" id="nProduk">…</div><div class="lbl">Produk</div></div>
+    <div class="card"><div class="num" id="nChat">…</div><div class="lbl">Chat hari ini</div></div>
+  </div>
+  <div class="card"><div class="lbl">Pengguna aktif per hari (31 hari terakhir)</div>
+    <div class="bars" id="bars"></div><div class="days" id="days"></div></div>
+  <div class="card"><div class="lbl">Trafik hari ini</div><div id="trafik" class="note">…</div></div>
+  <div class="card note" id="catatan"></div>
+  <button onclick="location.reload()">Muat ulang angka</button>
+</div>
+</div>
+<script>
+const FB_KEY="AIzaSyAXq8DNgoJS7WDbHZZXI2CuN4EuFnPilB8", DB="https://chattaja-ecf00-default-rtdb.asia-southeast1.firebasedatabase.app";
+const SB="https://cswbsrlpwwqrdtcvroar.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzd2Jzcmxwd3dxcmR0Y3Zyb2FyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjAwNzksImV4cCI6MjExMzE5NjA3OX0.tWe4KjlnoOmRMNOfPenEE0aK2jsF4fAxjMUR9pj2uXU";
+const $=id=>document.getElementById(id);
+async function masuk(){
+  $("err").textContent="Memeriksa…";
+  try{
+    const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB_KEY,
+      {method:"POST",headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({email:$("email").value.trim(),password:$("pass").value,returnSecureToken:true})});
+    const j=await r.json();
+    if(!r.ok) throw new Error("Email atau kata sandi salah.");
+    const tok=j.idToken, uid=j.localId;
+    const a=await fetch(DB+"/admins/"+uid+".json?auth="+encodeURIComponent(tok));
+    const av=await a.json();
+    if(av!==true) throw new Error("Akun ini bukan pengelola. Akses ditolak.");
+    $("login").classList.add("hide"); $("dash").classList.remove("hide");
+    muat(tok);
+  }catch(e){ $("err").textContent=e.message; }
+}
+async function dbGet(tok,path){
+  const r=await fetch(DB+"/"+path+".json?auth="+encodeURIComponent(tok));
+  if(!r.ok) throw new Error(path+" "+r.status);
+  return r.json();
+}
+async function sbCount(table){
+  const r=await fetch(SB+"/rest/v1/"+table+"?select=created_at",
+    {headers:{apikey:ANON,Authorization:"Bearer "+ANON}});
+  if(!r.ok) return null;
+  return await r.json();
+}
+async function muat(tok){
+  const today=new Date().toISOString().slice(0,10);
+  try{
+    const users=await dbGet(tok,"users?shallow=true");
+    $("nUsers").textContent=users?Object.keys(users).length:0;
+  }catch(e){ $("nUsers").textContent="—"; }
+  let aktifHariIni=0,chatHariIni=0,callHariIni=0,videoHariIni=0;
+  try{
+    const r=await fetch(DB+'/statsDaily.json?auth='+encodeURIComponent(tok)+
+      '&orderBy=%22%24key%22&limitToLast=31');
+    const sd=await r.json()||{};
+    const days=Object.keys(sd).sort();
+    const seen=new Set(); let baru=0;
+    const vals=days.map(d=>{
+      const u=sd[d]||{}; const ids=Object.keys(u);
+      ids.forEach(id=>{ if(!seen.has(id)){seen.add(id); if(d!==days[0]) baru++;} });
+      if(d===today){ aktifHariIni=ids.length;
+        ids.forEach(id=>{chatHariIni+=u[id].chatCount||0;callHariIni+=u[id].callCount||0;videoHariIni+=u[id].videoCount||0;}); }
+      return ids.length;
+    });
+    $("nAktif").textContent=aktifHariIni;
+    $("nBaru").textContent=baru;
+    $("nChat").textContent=chatHariIni;
+    const mx=Math.max(1,...vals);
+    $("bars").innerHTML=vals.map(v=>'<div class="bar" style="height:'+Math.max(2,v/mx*100)+'%" title="'+v+'"></div>').join("");
+    $("days").innerHTML=days.map(d=>'<span>'+d.slice(8)+'</span>').join("");
+    $("trafik").textContent="Chat "+chatHariIni+" • Panggilan suara "+callHariIni+" • Video "+videoHariIni+
+      " • Pengguna aktif "+aktifHariIni+" ("+today+")";
+  }catch(e){ $("trafik").textContent="Statistik harian belum bisa dibaca: "+e.message; }
+  const toko=await sbCount("stores"), produk=await sbCount("catalog_items");
+  $("nToko").textContent=toko?toko.length:"—";
+  $("nProduk").textContent=produk?produk.length:"—";
+  $("catatan").innerHTML="Catatan jujur: akun Chatvara dan Chattaja satu pintu, jadi pengguna terdaftar adalah gabungan keduanya. "+
+    "Aktif dan trafik dibaca dari statistik harian agregat; penulis statistik dari aplikasi Chatvara masuk build gabungan berikutnya, "+
+    "jadi angka aktif saat ini terutama dari Chattaja. Toko dan produk dibaca langsung dari etalase Chatvara. "+
+    "Pesanan belum ditampilkan karena datanya terkunci rapat; jalur agregat amannya masuk daftar berikutnya. "+
+    "Diperbarui "+new Date().toLocaleString("id-ID")+".";
+}
+$("pass").addEventListener("keydown",e=>{if(e.key==="Enter")masuk();});
+</script></body></html>
