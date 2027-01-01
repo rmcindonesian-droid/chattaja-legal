@@ -126,7 +126,7 @@ async function muat(tok){
     "Aktif dan trafik dibaca dari statistik harian agregat; penulis statistik dari aplikasi Chatvara masuk build gabungan berikutnya, "+
     "jadi angka aktif saat ini terutama dari Chattaja. Toko dan produk dibaca langsung dari etalase Chatvara. "+
     "Pesanan belum ditampilkan karena datanya terkunci rapat; jalur agregat amannya masuk daftar berikutnya. "+
-    "Diperbarui "+new Date().toLocaleString("id-ID")+".";
+    "Diperbarui "+new Date().toLocaleString(document.documentElement.lang||"id-ID")+".";
 }
 $("pass").addEventListener("keydown",e=>{if(e.key==="Enter")masuk();});
 </script><script src="bahasa.js" defer></script>
