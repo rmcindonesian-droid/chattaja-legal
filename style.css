@@ -65,3 +65,39 @@ footer a{color:#fff;font-weight:600}
 .lokasi h2{margin:.35rem 0}.lokasi address{font-style:normal;line-height:1.65;color:#40536b}.lokasi iframe{width:100%;min-height:340px;border:0;border-radius:18px}
 .page .lokasi{margin:24px 0;padding:18px}.page .lokasi iframe{min-height:300px}
 @media(max-width:760px){.lokasi{grid-template-columns:1fr;margin:18px 14px;padding:18px}.lokasi iframe{min-height:300px}}
+
+/* Responsive seluler 2027-01-01: header penuh, nav satu baris geser, galeri utuh */
+html,body{max-width:100%;overflow-x:clip}
+img,iframe,video{max-width:100%}
+header{width:100%;flex-wrap:nowrap;background:linear-gradient(100deg,#074a91,#0b6fd6 55%,#e85d12)}
+nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;flex:0 0 auto}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.card{min-width:0}
+.card .media{display:flex;align-items:center;justify-content:center;aspect-ratio:auto;height:300px;padding:10px}
+.card .media img{width:auto;max-width:100%;height:100%;object-fit:contain}
+.card [data-galeri]{min-width:0;max-width:100%}
+.card>.btn{margin-top:14px}
+.hero-visual img{transform:none;animation:none}
+table{display:block;max-width:100%;overflow-x:auto}
+@media(max-width:760px){
+ header{padding:10px 12px;gap:10px}
+ .logo{font-size:17px;gap:7px}.logo img{flex-basis:30px;width:30px;height:30px}
+ nav{margin-left:auto;justify-content:flex-start}
+ nav a{padding:7px 11px;font-size:14px}
+ .hero{padding:24px 16px 18px;gap:18px}
+ .hero h1{font-size:34px}
+ .hero-visual{width:min(216px,62vw)}
+ .chip{white-space:normal;text-align:center;justify-content:center}
+ .grid{gap:16px;padding:16px 14px 40px}
+ .card{padding:16px;border-radius:20px}
+ .card .media{height:252px;margin-bottom:12px}
+ .card p{margin-bottom:6px}
+ .tag{margin-bottom:8px}
+ main.page{padding:24px 16px 44px}
+ .shots{gap:12px}.shots img{width:calc(50% - 6px)}
+ footer{padding:24px 16px}
+}
+.card{animation:none}
+.card .media{width:min(210px,72%);margin-inline:auto}

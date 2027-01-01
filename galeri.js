@@ -33,7 +33,7 @@ var UI={
 };
 function t(k){return UI[k][LANGS.indexOf(L)];}
 var APPS={
- chattaja:{name:"Chattaja",ver:"2.19",size:"22,5 MB",shots:["chat-contoh","chattaja-pembaruan","chattaja-panggilan"],
+ chattaja:{name:"Chattaja",ver:"2.19",size:"22,5 MB",shots:["chattaja-pembaruan","chattaja-panggilan"],
   feat:["Chat pribadi & grup, pesan suara 2 menit, telepon & video call, status, saluran, komunitas, Tanya AI","Private & group chat, 2-minute voice notes, voice & video calls, status, channels, communities, Ask AI","Chat privado y grupal, notas de voz de 2 min, llamadas y videollamadas, estados, canales, comunidades, IA","Chat privado e em grupo, áudios de 2 min, chamadas e videochamadas, status, canais, comunidades, IA","Privat- & Gruppenchat, 2-Min-Sprachnachrichten, Anrufe & Video, Status, Kanäle, Communitys, KI","Discussions privées et de groupe, vocaux de 2 min, appels audio/vidéo, statuts, chaînes, communautés, IA","محادثات خاصة وجماعية، رسائل صوتية دقيقتين، مكالمات صوت وفيديو، حالة، قنوات، مجتمعات، ذكاء اصطناعي","निजी व ग्रुप चैट, 2 मिनट वॉइस नोट, कॉल व वीडियो कॉल, स्टेटस, चैनल, समुदाय, AI","個人・グループチャット、2分ボイス、音声・ビデオ通話、ステータス、チャンネル、コミュニティ、AI","개인·그룹 채팅, 2분 음성메시지, 음성·영상통화, 상태, 채널, 커뮤니티, AI","私聊与群聊、2分钟语音、语音与视频通话、状态、频道、社区、AI","Личные и групповые чаты, голосовые на 2 мин, звонки и видео, статусы, каналы, сообщества, ИИ"],
   ads:["Gratis. Premium Pengguna Rp9.900/bulan (promo pertama Rp4.900)","Free. User Premium Rp9,900/month (first promo Rp4,900)","Gratis. Premium Rp9.900/mes (primera promo Rp4.900)","Grátis. Premium Rp9.900/mês (primeira promo Rp4.900)","Kostenlos. Premium Rp9.900/Monat (erste Promo Rp4.900)","Gratuit. Premium 9 900 Rp/mois (1re promo 4 900 Rp)","مجاني. Premium ‏9,900 روبية/شهر (أول عرض 4,900)","मुफ़्त। Premium Rp9.900/माह (पहला ऑफ़र Rp4.900)","無料。Premium月額Rp9,900（初回Rp4,900）","무료. Premium 월 Rp9,900(첫 프로모션 Rp4,900)","免费。Premium 每月 Rp9,900（首月 Rp4,900）","Бесплатно. Premium Rp9.900/мес (первая акция Rp4.900)"],
   perms:["Internet, kontak, mikrofon, kamera, lokasi, notifikasi, media — hanya saat dipakai","Internet, contacts, microphone, camera, location, notifications, media — only when used","Internet, contactos, micrófono, cámara, ubicación, notificaciones, multimedia — solo al usarlos","Internet, contatos, microfone, câmera, localização, notificações, mídia — só ao usar","Internet, Kontakte, Mikrofon, Kamera, Standort, Benachrichtigungen, Medien — nur bei Nutzung","Internet, contacts, micro, caméra, localisation, notifications, médias — uniquement à l'usage","الإنترنت وجهات الاتصال والميكروفون والكاميرا والموقع والإشعارات والوسائط — عند الاستخدام فقط","इंटरनेट, संपर्क, माइक, कैमरा, लोकेशन, नोटिफ़िकेशन, मीडिया — सिर्फ़ उपयोग पर","インターネット、連絡先、マイク、カメラ、位置、通知、メディア（使用時のみ）","인터넷, 연락처, 마이크, 카메라, 위치, 알림, 미디어 — 사용 시에만","网络、联系人、麦克风、相机、位置、通知、媒体——仅在使用时","Интернет, контакты, микрофон, камера, геолокация, уведомления, медиа — только при использовании"],
@@ -68,14 +68,14 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function shotSrc(app,i){return "img/galeri/"+APPS[app].shots[i]+"-"+L+".webp";}
 var css=document.createElement("style");
 css.textContent=
-".galeri-strip{display:flex;gap:12px;overflow-x:auto;padding:14px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}"+
+".galeri-strip{display:flex;gap:12px;overflow-x:auto;max-width:100%;padding:10px 2px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}"+
 ".galeri-strip figure{margin:0;flex:0 0 auto;scroll-snap-align:start;text-align:center}"+
-".galeri-strip img{width:150px;height:300px;object-fit:cover;object-position:top;border-radius:18px;box-shadow:0 10px 26px rgba(8,83,164,.22);cursor:zoom-in;display:block}"+
-".galeri-aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}"+
+".galeri-strip img{width:132px;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:18px;box-shadow:0 10px 26px rgba(8,83,164,.22);cursor:zoom-in;display:block}"+
+".galeri-aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.galeri-aksi .btn{flex:1 1 140px;text-align:center;padding:12px 14px;border:0;cursor:pointer;font:inherit;font-weight:700}"+
 ".galeri-catatan{color:#5b7186;font-size:.92rem;margin:6px 2px 0}"+
 ".lb{position:fixed;inset:0;z-index:99;background:rgba(6,18,36,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px}"+
 ".lb.buka{display:flex}.lb img{max-width:min(94vw,520px);max-height:76vh;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5);touch-action:pan-y}"+
-".lb-bar{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700}"+
+".lb-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;color:#fff;font-weight:700;max-width:100%}"+
 ".lb button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:15px}"+
 ".lb button:hover{background:rgba(255,255,255,.28)}"+
 ".rincian{position:fixed;inset:0;z-index:98;background:rgba(6,18,36,.72);display:none;align-items:flex-end;justify-content:center}"+
